@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - CareerConnect</title>
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body class="auth-page">
+
+<div class="auth-card">
+    <h1>Welcome Back!</h1>
+    <p class="auth-subtitle">Login to continue your career journey.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="auth-message">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <label>Username</label>
+        <input type="text" name="username" placeholder="Enter username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit">Login →</button>
+    </form>
+
+    <p class="auth-footer">
+        Don't have an account?
+        <a href="{% url 'register' %}">Register Here</a>
+    </p>
+
+    <a href="{% url 'home' %}" class="back-home">← Back to Home</a>
+</div>
+
+</body>
+</html>

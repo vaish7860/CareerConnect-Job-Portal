@@ -1,0 +1,95 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employer Dashboard - CareerConnect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+
+<body class="dashboard-body">
+
+<aside class="dashboard-sidebar">
+    <div class="sidebar-logo">Career<span>Connect.</span></div>
+
+    <p class="sidebar-label">MAIN MENU</p>
+
+    <a href="{% url 'employer_dashboard' %}" class="sidebar-link active">🏠 Dashboard</a>
+    <a href="{% url 'post_job' %}" class="sidebar-link">➕ Post New Job</a>
+    <a href="{% url 'employer_applications' %}" class="sidebar-link">📄 Applications</a>
+
+    <div class="sidebar-bottom">
+        <a href="{% url 'logout' %}" class="sidebar-link">↪ Logout</a>
+    </div>
+</aside>
+
+<main class="dashboard-main">
+
+    <header class="dashboard-header">
+        <div>
+            <h2>Employer Dashboard</h2>
+            <p>Manage your recruitment activities.</p>
+        </div>
+        <div class="user-info">
+            <div class="user-avatar">{{ request.user.username|first|upper }}</div>
+            {{ request.user.username }}
+        </div>
+    </header>
+
+    <section class="welcome-banner">
+        <div>
+            <span>EMPLOYER PORTAL</span>
+            <h1>Welcome, {{ request.user.username }}! 👋</h1>
+            <p>Find talented candidates and manage your job opportunities.</p>
+            <a href="{% url 'post_job' %}" class="dashboard-primary-btn">+ Post New Job</a>
+        </div>
+        <div class="welcome-icon">💼</div>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>My Job Listings</h2>
+
+        <div class="dashboard-cards">
+
+            {% for job in jobs %}
+            <div class="dashboard-card">
+                <h3>{{ job.title }}</h3>
+
+                <p><strong>Company:</strong> {{ job.company_name }}</p>
+                <p><strong>Location:</strong> {{ job.location }}</p>
+                <p><strong>Job Type:</strong> {{ job.get_job_type_display }}</p>
+                <p><strong>Salary:</strong> {{ job.salary|default:"Not specified" }}</p>
+                <p><strong>Deadline:</strong> {{ job.deadline }}</p>
+
+                {% if job.is_filled %}
+                    <span class="job-filled">Filled</span>
+                {% else %}
+                    <span class="job-active">Active</span>
+                {% endif %}
+
+                <div class="job-actions">
+                    <a href="{% url 'edit_job' job.id %}">Edit</a>
+                    <a href="{% url 'delete_job' job.id %}">Delete</a>
+                </div>
+
+                <a href="{% url 'employer_applications' %}">View Applications →</a>
+            </div>
+
+            {% empty %}
+                <div class="dashboard-card">
+                    <h3>No Jobs Posted Yet</h3>
+                    <p>Start recruiting by posting your first job.</p>
+                    <a href="{% url 'post_job' %}">Post a Job →</a>
+                </div>
+            {% endfor %}
+
+        </div>
+    </section>
+
+    <footer class="dashboard-footer">
+        © 2026 CareerConnect. All Rights Reserved.
+    </footer>
+
+</main>
+</body>
+</html>

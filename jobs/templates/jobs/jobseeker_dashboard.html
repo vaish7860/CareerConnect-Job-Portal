@@ -1,0 +1,206 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Seeker Dashboard | CareerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Sidebar -->
+
+    <aside class="dashboard-sidebar">
+
+        <div class="sidebar-logo">
+            Career<span>Connect.</span>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <a href="{% url 'jobseeker_dashboard' %}" class="sidebar-link active">
+            🏠 Dashboard
+        </a>
+
+        <a href="{% url 'browse_jobs' %}" class="sidebar-link">
+            💼 Browse Jobs
+        </a>
+
+        <a href="{% url 'my_applications' %}" class="sidebar-link">
+            📄 My Applications
+        </a>
+
+        <a href="{% url 'jobseeker_profile' %}" class="sidebar-link">
+            👤 My Profile
+        </a>
+
+        <div class="sidebar-bottom">
+            <a href="{% url 'logout' %}" class="sidebar-link logout-link">
+                ↪ Logout
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Dashboard -->
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h2>Dashboard</h2>
+                <p>Manage your job search and career journey.</p>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">
+                    {{ request.user.first_name|first|upper }}
+                </div>
+
+                <span>{{ request.user.first_name }}</span>
+            </div>
+
+        </header>
+
+
+        <!-- Welcome Banner -->
+
+        <section class="welcome-banner">
+
+            <div>
+                <span>JOB SEEKER PORTAL</span>
+
+                <h1>
+                    Welcome back, {{ request.user.first_name }}! 👋
+                </h1>
+
+                <p>
+                    Your next career opportunity could be just one click away.
+                    Explore jobs and take the next step in your career.
+                </p>
+
+                <a href="{% url 'browse_jobs' %}" class="dashboard-primary-btn">
+                    Explore Jobs →
+                </a>
+            </div>
+
+            <div class="welcome-icon">
+                🚀
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Cards -->
+
+        <section class="dashboard-section">
+
+            <div class="dashboard-section-heading">
+                <h2>Quick Access</h2>
+                <p>Everything you need to manage your career.</p>
+            </div>
+
+
+            <div class="dashboard-cards">
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-card-icon blue-icon">
+                        💼
+                    </div>
+
+                    <h3>Browse Jobs</h3>
+
+                    <p>
+                        Discover job opportunities that match your skills
+                        and interests.
+                    </p>
+
+                    <a href="{% url 'browse_jobs' %}">
+                        Find Jobs →
+                    </a>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-card-icon green-icon">
+                        📄
+                    </div>
+
+                    <h3>My Applications</h3>
+
+                    <p>
+                        Track your submitted applications and check
+                        their current status.
+                    </p>
+
+                    <a href="{% url 'my_applications' %}">
+                        View Applications →
+                    </a>
+
+                </div>
+
+
+                <div class="dashboard-card">
+
+                    <div class="dashboard-card-icon orange-icon">
+                        👤
+                    </div>
+
+                    <h3>My Profile</h3>
+
+                    <p>
+                        Update your personal information, education
+                        and professional skills.
+                    </p>
+
+                    <a href="{% url 'jobseeker_profile' %}">
+                        Update Profile →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Bottom Information -->
+
+        <section class="dashboard-info">
+
+            <div>
+                <h3>💡 Career Tip</h3>
+
+                <p>
+                    Keep your profile updated with your latest skills
+                    and education to help employers understand your abilities.
+                </p>
+            </div>
+
+            <div class="dashboard-status">
+                <span class="online-dot"></span>
+                Logged in as Job Seeker
+            </div>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            © 2026 CareerConnect. All Rights Reserved.
+        </footer>
+
+    </main>
+
+</body>
+</html>

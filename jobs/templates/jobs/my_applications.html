@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Applications - CareerConnect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+
+<body class="applications-page">
+
+<div class="applications-container">
+
+    <div class="applications-header">
+        <div>
+            <h1>My Applications</h1>
+            <p>Track your job applications and their progress.</p>
+        </div>
+
+        <a href="{% url 'jobseeker_dashboard' %}" class="app-back-btn">
+            Dashboard
+        </a>
+    </div>
+
+    <div class="applications-grid">
+
+        {% for application in applications %}
+
+        <div class="application-card">
+
+            <h2>{{ application.job.title }}</h2>
+
+            <p><strong>Company:</strong> {{ application.job.company_name }}</p>
+            <p><strong>Location:</strong> {{ application.job.location }}</p>
+            <p><strong>Applied:</strong> {{ application.applied_date|date:"d M Y" }}</p>
+
+            {% if application.status == 'Accepted' %}
+
+                <span class="app-status accepted">Accepted</span>
+                <p class="app-message">
+                    Congratulations! Your application has been accepted.
+                </p>
+
+            {% elif application.status == 'Rejected' %}
+
+                <span class="app-status rejected">Rejected</span>
+                <p class="app-message">
+                    Unfortunately, your application was not selected.
+                </p>
+
+            {% else %}
+
+                <span class="app-status pending">Pending</span>
+                <p class="app-message">
+                    Your application is waiting for employer review.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+        <div class="application-empty">
+            <h2>No Applications Yet</h2>
+            <p>Explore available jobs and submit your first application.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="{% url 'browse_jobs' %}" class="app-browse-btn">
+        Browse More Jobs →
+    </a>
+
+</div>
+
+</body>
+</html>

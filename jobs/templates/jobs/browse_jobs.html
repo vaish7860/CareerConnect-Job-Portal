@@ -1,0 +1,204 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Jobs | CareerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+
+<body class="browse-body">
+
+    <!-- Navbar -->
+
+    <nav class="browse-navbar">
+
+        <div class="logo">Career<span>Connect.</span></div>
+
+        <div class="browse-nav-links">
+            <a href="{% url 'jobseeker_dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_applications' %}">My Applications</a>
+            <a href="{% url 'jobseeker_profile' %}">My Profile</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Page Heading -->
+
+    <section class="browse-hero">
+
+        <span>CAREER OPPORTUNITIES</span>
+
+        <h1>Find Your Next <span>Opportunity</span></h1>
+
+        <p>Explore jobs, discover new possibilities and take the next step in your career.</p>
+
+    </section>
+
+
+    <!-- Search Section -->
+
+    <section class="job-search-section">
+
+        <form method="GET" action="{% url 'browse_jobs' %}" class="job-search-form">
+
+            <div class="search-field">
+                <label>Job Title or Company</label>
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="e.g. Python Developer"
+                    value="{{ query }}"
+                >
+            </div>
+
+
+            <div class="search-field">
+                <label>Location</label>
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="e.g. Bengaluru"
+                    value="{{ location }}"
+                >
+            </div>
+
+
+            <div class="search-field">
+                <label>Job Type</label>
+
+                <select name="job_type">
+
+                    <option value="">All Job Types</option>
+
+                    <option value="full_time" {% if selected_job_type == 'full_time' %}selected{% endif %}>
+                        Full Time
+                    </option>
+
+                    <option value="part_time" {% if selected_job_type == 'part_time' %}selected{% endif %}>
+                        Part Time
+                    </option>
+
+                    <option value="internship" {% if selected_job_type == 'internship' %}selected{% endif %}>
+                        Internship
+                    </option>
+
+                    <option value="remote" {% if selected_job_type == 'remote' %}selected{% endif %}>
+                        Remote
+                    </option>
+
+                </select>
+            </div>
+
+
+            <button type="submit" class="job-search-btn">
+                Search Jobs →
+            </button>
+
+        </form>
+
+        <a href="{% url 'browse_jobs' %}" class="clear-filter">
+            Clear all filters
+        </a>
+
+    </section>
+
+
+    <!-- Job Listings -->
+
+    <main class="job-listing-container">
+
+        <div class="job-listing-heading">
+
+            <div>
+                <h2>Available Jobs</h2>
+                <p>Explore opportunities that match your interests.</p>
+            </div>
+
+            <a href="{% url 'jobseeker_dashboard' %}" class="back-dashboard">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+
+        <div class="job-listings">
+
+            {% for job in jobs %}
+
+                <div class="job-listing-card">
+
+                    <div class="job-company-icon">
+                        {{ job.company_name|first|upper }}
+                    </div>
+
+                    <div class="job-listing-details">
+
+                        <h3>{{ job.title }}</h3>
+
+                        <h4>{{ job.company_name }}</h4>
+
+                        <div class="job-meta">
+
+                            <span>📍 {{ job.location }}</span>
+
+                            <span>💼 {{ job.get_job_type_display }}</span>
+
+                            <span>💰 {{ job.salary|default:"Not specified" }}</span>
+
+                        </div>
+
+                        <a href="{% url 'job_detail' job.id %}" class="view-job-btn">
+                            View Details →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="no-jobs">
+
+                    <div>🔍</div>
+
+                    <h2>No Jobs Found</h2>
+
+                    <p>We couldn't find any jobs matching your search. Try different keywords or clear your filters.</p>
+
+                    <a href="{% url 'browse_jobs' %}" class="job-search-btn">
+                        View All Jobs
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="browse-footer">
+
+        <h3>CareerConnect.</h3>
+
+        <p>Connecting Talent With Opportunities.</p>
+
+        <p>© 2026 CareerConnect. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

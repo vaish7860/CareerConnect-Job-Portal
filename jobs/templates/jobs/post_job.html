@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post a Job - CareerConnect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body class="post-job-page">
+
+<div class="post-job-container">
+
+    <div class="post-job-header">
+        <h1>Post a New Job</h1>
+        <p>Find the right candidate for your company.</p>
+    </div>
+
+    <div class="post-job-card">
+
+        <h2>Job Information</h2>
+        <p class="post-job-subtitle">Fill in the details below to publish your job opening.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="post-job-grid">
+
+                <div class="post-job-field">
+                    <label>Job Title</label>
+                    <input type="text" name="title" placeholder="e.g. Software Developer" required>
+                </div>
+
+                <div class="post-job-field">
+                    <label>Company Name</label>
+                    <input type="text" name="company_name" placeholder="Enter company name" required>
+                </div>
+
+                <div class="post-job-field">
+                    <label>Location</label>
+                    <input type="text" name="location" placeholder="e.g. Bengaluru" required>
+                </div>
+
+                <div class="post-job-field">
+                    <label>Job Type</label>
+                    <select name="job_type" required>
+                        <option value="">Select Job Type</option>
+                        <option value="full_time">Full Time</option>
+                        <option value="part_time">Part Time</option>
+                        <option value="internship">Internship</option>
+                        <option value="remote">Remote</option>
+                    </select>
+                </div>
+
+                <div class="post-job-field">
+                    <label>Salary</label>
+                    <input type="text" name="salary" placeholder="e.g. ₹4-6 LPA">
+                </div>
+
+                <div class="post-job-field">
+                    <label>Application Deadline</label>
+                    <input type="date" name="deadline" required>
+                </div>
+
+                <div class="post-job-field full-width">
+                    <label>Job Description</label>
+                    <textarea name="description" rows="5" placeholder="Describe the job role and responsibilities..." required></textarea>
+                </div>
+
+                <div class="post-job-field full-width">
+                    <label>Requirements</label>
+                    <textarea name="requirements" rows="5" placeholder="Mention skills, qualifications and experience..." required></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="post-job-submit">Publish Job →</button>
+
+        </form>
+
+        <a href="{% url 'employer_dashboard' %}" class="post-job-back">← Back to Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

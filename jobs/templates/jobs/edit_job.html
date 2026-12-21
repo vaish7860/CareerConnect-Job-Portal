@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Job - CareerConnect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body class="post-job-page">
+
+<div class="post-job-container">
+
+    <div class="post-job-header">
+        <h1>Edit Job Details</h1>
+        <p>Update your job information and requirements.</p>
+    </div>
+
+    <div class="post-job-card">
+
+        <h2>Update Job Information</h2>
+        <p class="post-job-subtitle">Make the necessary changes below.</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="post-job-grid">
+
+                <div class="post-job-field">
+                    <label>Job Title</label>
+                    <input type="text" name="title" value="{{ job.title }}" required>
+                </div>
+
+                <div class="post-job-field">
+                    <label>Company Name</label>
+                    <input type="text" name="company_name" value="{{ job.company_name }}" required>
+                </div>
+
+                <div class="post-job-field">
+                    <label>Location</label>
+                    <input type="text" name="location" value="{{ job.location }}" required>
+                </div>
+
+                <div class="post-job-field">
+                    <label>Job Type</label>
+                    <select name="job_type" required>
+                        <option value="full_time" {% if job.job_type == 'full_time' %}selected{% endif %}>Full Time</option>
+                        <option value="part_time" {% if job.job_type == 'part_time' %}selected{% endif %}>Part Time</option>
+                        <option value="internship" {% if job.job_type == 'internship' %}selected{% endif %}>Internship</option>
+                        <option value="remote" {% if job.job_type == 'remote' %}selected{% endif %}>Remote</option>
+                    </select>
+                </div>
+
+                <div class="post-job-field">
+                    <label>Salary</label>
+                    <input type="text" name="salary" value="{{ job.salary }}">
+                </div>
+
+                <div class="post-job-field">
+                    <label>Application Deadline</label>
+                    <input type="date" name="deadline" value="{{ job.deadline|date:'Y-m-d' }}" required>
+                </div>
+
+                <div class="post-job-field full-width">
+                    <label>Job Description</label>
+                    <textarea name="description" rows="5" required>{{ job.description }}</textarea>
+                </div>
+
+                <div class="post-job-field full-width">
+                    <label>Requirements</label>
+                    <textarea name="requirements" rows="5" required>{{ job.requirements }}</textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="post-job-submit">Update Job →</button>
+
+        </form>
+
+        <a href="{% url 'employer_dashboard' %}" class="post-job-back">← Back to Dashboard</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

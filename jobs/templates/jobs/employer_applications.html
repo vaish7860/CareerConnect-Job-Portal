@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employer Applications - CareerConnect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+
+<body class="employer-app-page">
+
+<div class="employer-app-container">
+
+    <header class="employer-app-header">
+        <div>
+            <h1>Applications Received</h1>
+            <p>Review candidates and manage applications.</p>
+        </div>
+
+        <a href="{% url 'employer_dashboard' %}" class="app-back-btn">
+            Dashboard
+        </a>
+    </header>
+
+    <div class="applicant-grid">
+
+        {% for application in applications %}
+
+        <div class="applicant-card">
+
+            <h2>{{ application.job.title }}</h2>
+
+            <h3>Applicant Details</h3>
+
+            <p><strong>Name:</strong>
+                {{ application.applicant.first_name }}
+                {{ application.applicant.last_name }}
+            </p>
+
+            <p><strong>Username:</strong>
+                {{ application.applicant.username }}
+            </p>
+
+            <p><strong>Email:</strong>
+                {{ application.applicant.email }}
+            </p>
+
+            <p><strong>Phone:</strong>
+                {{ application.applicant.userprofile.phone }}
+            </p>
+
+            <p><strong>Location:</strong>
+                {{ application.applicant.userprofile.location }}
+            </p>
+
+            <p><strong>Skills:</strong>
+                {{ application.applicant.userprofile.skills }}
+            </p>
+
+            <p><strong>Education:</strong>
+                {{ application.applicant.userprofile.education }}
+            </p>
+
+            <p><strong>Applied Date:</strong>
+                {{ application.applied_date|date:"d M Y" }}
+            </p>
+
+            <p><strong>Status:</strong>
+                {{ application.status }}
+            </p>
+
+            <form method="POST"
+                  action="{% url 'update_application_status' application.id %}">
+
+                {% csrf_token %}
+
+                <div class="applicant-actions">
+
+                    <button type="submit"
+                            name="status"
+                            value="Accepted"
+                            class="accept-btn">
+                        ✓ Accept
+                    </button>
+
+                    <button type="submit"
+                            name="status"
+                            value="Rejected"
+                            class="reject-btn">
+                        ✕ Reject
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        {% empty %}
+
+        <div class="applicant-empty">
+            <h2>No Applications Yet</h2>
+            <p>Applications from job seekers will appear here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

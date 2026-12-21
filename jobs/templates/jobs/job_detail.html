@@ -1,0 +1,138 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ job.title }} | CareerConnect</title>
+
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+
+<body class="job-detail-body">
+
+    <!-- Navbar -->
+
+    <nav class="browse-navbar">
+
+        <div class="logo">Career<span>Connect.</span></div>
+
+        <div class="browse-nav-links">
+            <a href="{% url 'jobseeker_dashboard' %}">Dashboard</a>
+            <a href="{% url 'browse_jobs' %}">Browse Jobs</a>
+            <a href="{% url 'my_applications' %}">My Applications</a>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Job Header -->
+
+    <section class="detail-hero">
+
+        <div class="detail-company-icon">
+            {{ job.company_name|first|upper }}
+        </div>
+
+        <div class="detail-header-content">
+
+            <span class="detail-label">JOB OPPORTUNITY</span>
+
+            <h1>{{ job.title }}</h1>
+
+            <h3>{{ job.company_name }}</h3>
+
+            <div class="detail-meta">
+                <span>📍 {{ job.location }}</span>
+                <span>💼 {{ job.get_job_type_display }}</span>
+                <span>💰 {{ job.salary|default:"Not specified" }}</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Main Content -->
+
+    <main class="job-detail-container">
+
+        <div class="job-detail-content">
+
+            <!-- Description -->
+
+            <section class="detail-section">
+
+                <h2>About This Job</h2>
+
+                <p>{{ job.description|linebreaksbr }}</p>
+
+            </section>
+
+
+            <!-- Requirements -->
+
+            <section class="detail-section">
+
+                <h2>Job Requirements</h2>
+
+                <p>{{ job.requirements|linebreaksbr }}</p>
+
+            </section>
+
+        </div>
+
+
+        <!-- Apply Card -->
+
+        <aside class="apply-card">
+
+            <h2>Interested in this job?</h2>
+
+            <p>
+                Take the next step in your career.
+                Submit your application today!
+            </p>
+
+            <div class="deadline-box">
+
+                <span>APPLICATION DEADLINE</span>
+
+                <h3>{{ job.deadline|date:"d M Y" }}</h3>
+
+            </div>
+
+            <form method="POST" action="{% url 'apply_job' job.id %}">
+    {% csrf_token %}
+    <button type="submit" class="apply-now-btn">
+        Apply Now →
+    </button>
+</form>
+
+            <a href="{% url 'browse_jobs' %}" class="back-jobs-link">
+                ← Back to Jobs
+            </a>
+
+        </aside>
+
+    </main>
+
+
+    <!-- Footer -->
+
+    <footer class="browse-footer">
+
+        <h3>CareerConnect.</h3>
+
+        <p>Connecting Talent With Opportunities.</p>
+
+        <p>© 2026 CareerConnect. All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+</html>

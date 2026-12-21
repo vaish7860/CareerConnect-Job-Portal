@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile - CareerConnect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'jobs/style.css' %}">
+</head>
+<body class="profile-page">
+
+<div class="profile-container">
+
+    <div class="profile-header">
+        <h1>My Profile</h1>
+        <p>Manage your personal information and career details.</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-avatar">
+            {{ request.user.first_name|first|upper }}
+        </div>
+
+        <h2>{{ request.user.first_name }} {{ request.user.last_name }}</h2>
+        <p class="profile-username">@{{ request.user.username }}</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="profile-form-grid">
+
+                <div class="profile-field">
+                    <label>First Name</label>
+                    <input type="text" name="first_name" value="{{ request.user.first_name }}" required>
+                </div>
+
+                <div class="profile-field">
+                    <label>Last Name</label>
+                    <input type="text" name="last_name" value="{{ request.user.last_name }}">
+                </div>
+
+                <div class="profile-field">
+                    <label>Email</label>
+                    <input type="email" name="email" value="{{ request.user.email }}" required>
+                </div>
+
+                <div class="profile-field">
+                    <label>Phone</label>
+                    <input type="text" name="phone" value="{{ profile.phone }}">
+                </div>
+
+                <div class="profile-field full-width">
+                    <label>Location</label>
+                    <input type="text" name="location" value="{{ profile.location }}">
+                </div>
+
+                <div class="profile-field full-width">
+                    <label>Skills</label>
+                    <textarea name="skills" rows="3">{{ profile.skills }}</textarea>
+                </div>
+
+                <div class="profile-field full-width">
+                    <label>Education</label>
