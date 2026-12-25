@@ -106,12 +106,9 @@
 
             </div>
 
-            <form method="POST" action="{% url 'apply_job' job.id %}">
-    {% csrf_token %}
-    <button type="submit" class="apply-now-btn">
-        Apply Now →
-    </button>
-</form>
+     <a href="{% url 'apply_job' job.id %}" class="apply-now-btn">
+    Apply Now →
+</a>
 
             <a href="{% url 'browse_jobs' %}" class="back-jobs-link">
                 ← Back to Jobs

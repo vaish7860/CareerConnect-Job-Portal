@@ -6,6 +6,7 @@ from .models import Application, Job, UserProfile
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.utils import timezone
+from django.shortcuts import get_object_or_404
 
 
 def home(request):
@@ -149,7 +150,7 @@ def post_job(request):
 
 @login_required
 def edit_job(request, job_id):
-    job = Job.objects.get(id=job_id, posted_by=request.user)
+    job = get_object_or_404(Job, id=job_id, posted_by=request.user)
 
     if request.method == 'POST':
         job.title = request.POST.get('title')
@@ -170,7 +171,7 @@ def edit_job(request, job_id):
 
 @login_required
 def delete_job(request, job_id):
-    job = Job.objects.get(id=job_id, posted_by=request.user)
+    job = get_object_or_404(Job, id=job_id, posted_by=request.user)
 
     if request.method == 'POST':
         job.delete()
@@ -213,51 +214,40 @@ def browse_jobs(request):
 
 @login_required
 def job_detail(request, job_id):
-    job = Job.objects.get(id=job_id)
+    job = get_object_or_404(Job, id=job_id)
 
     return render(request, 'jobs/job_detail.html', {'job': job})
 
 
 @login_required
 def apply_job(request, job_id):
-    print("APPLY JOB VIEW CALLED!")
-
-    job = Job.objects.get(id=job_id)
+    job = get_object_or_404(Job, id=job_id)
     profile = UserProfile.objects.get(user=request.user)
 
-    print("USERNAME:", request.user.username)
-    print("ROLE:", profile.role)
-    print("JOB FILLED:", job.is_filled)
-    print("DEADLINE:", job.deadline)
-    print("TODAY:", timezone.localdate())
-
     if profile.role != 'jobseeker':
-        print("REASON: User is not a job seeker")
         return redirect('browse_jobs')
 
     if job.is_filled:
-        print("REASON: Job is filled")
         messages.error(request, "This job is no longer available.")
         return redirect('browse_jobs')
 
     if job.deadline < timezone.localdate():
-        print("REASON: Deadline has passed")
         messages.error(request, "The application deadline has passed.")
         return redirect('browse_jobs')
 
+    already_applied = Application.objects.filter(
+        job=job,
+        applicant=request.user
+    ).exists()
+    print("LOGGED-IN USER:", request.user.username)
+    print("JOB ID:", job.id)
+    print("ALREADY APPLIED:", already_applied)
+
     if request.method == 'POST':
 
-        already_applied = Application.objects.filter(
-            job=job,
-            applicant=request.user
-        ).exists()
-
-        print("ALREADY APPLIED:", already_applied)
-
         if already_applied:
-            print("REASON: Already applied")
             messages.warning(request, "You have already applied for this job.")
-            return redirect('browse_jobs')
+            return redirect('my_applications')
 
         Application.objects.create(
             job=job,
@@ -265,10 +255,12 @@ def apply_job(request, job_id):
         )
 
         messages.success(request, "Application submitted successfully!")
-
         return redirect('jobseeker_dashboard')
 
-    return redirect('job_detail', job_id=job.id)
+    return render(request, 'jobs/apply_job.html', {
+        'job': job,
+        'already_applied': already_applied
+    })
 @login_required
 def my_applications(request):
 

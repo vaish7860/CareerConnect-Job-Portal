@@ -2301,3 +2301,118 @@ body {
         padding: 22px;
     }
 }
+
+
+
+
+
+/* Apply for Job Page */
+
+.application-page {
+    min-height: 85vh;
+    padding: 60px 20px;
+    background: #f4f6ff;
+}
+
+.application-card {
+    max-width: 850px;
+    margin: auto;
+    padding: 40px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+}
+
+.application-card h1 {
+    font-size: 32px;
+    color: #172554;
+    margin: 15px 0 25px;
+}
+
+.application-job-header {
+    background: #eef3ff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.application-job-header h2 {
+    color: #2563eb;
+    margin: 0 0 8px;
+}
+
+.application-job-header h3 {
+    color: #64748b;
+    margin: 0;
+}
+
+.application-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.application-info p {
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 8px;
+    margin: 0;
+}
+
+.application-card hr {
+    border: 0;
+    border-top: 1px solid #e2e8f0;
+    margin: 25px 0;
+}
+
+.application-card > h3 {
+    color: #172554;
+    margin-top: 22px;
+}
+
+.application-card > p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.application-actions {
+    margin-top: 30px;
+}
+
+.application-button {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.application-button:hover {
+    background: #3730a3;
+}
+
+.application-back {
+    display: block;
+    margin-top: 22px;
+    color: #4f46e5;
+    text-decoration: none;
+}
+
+.application-back:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+    .application-card {
+        padding: 22px;
+    }
+
+    .application-info {
+        grid-template-columns: 1fr;
+    }
+}
